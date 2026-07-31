@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Env / geheimen
+.env
+
+# Steam auth-data (maFiles + wachtwoorden) -> NOOIT committen!
+*.maFile
+*.mafile
+*.ww
+*.pass
+*.password
+mafiles/
+mafiles_encrypted/
+data/
+
+# Logs
+*.log
+npm-debug.log*
