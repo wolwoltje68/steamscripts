@@ -12,14 +12,16 @@ zit in `lib/`. Daardoor blijft elk script zelf klein en simpel.
 ```
 steamscripts/
 ├── lib/
-│   ├── config.js        # .env inlezen + valideren
-│   ├── accounts.js      # maFiles en ww-bestanden (wachtwoorden) laden
-│   ├── steam.js         # inloggen + sessies (node-steamcommunity)
-│   ├── confirmations.js # herbruikbare actie: confirmations accepteren
-│   ├── runner.js        # de hoofdlus (loop over accounts + rate-limits)
-│   └── log.js           # logger
-├── auto-accept.js       # script: accepteert alle confirmations
-├── _template.js         # sjabloon voor een nieuw script
+│   ├── config.js         # .env inlezen + valideren
+│   ├── accounts.js       # maFiles en ww-bestanden (wachtwoorden) laden
+│   ├── steam.js          # inloggen + sessies (node-steamcommunity)
+│   ├── confirmations.js  # herbruikbare actie: confirmations accepteren
+│   ├── trades.js         # herbruikbare acties: trade offers ophalen/accepteren
+│   ├── runner.js         # de hoofdlus (loop over accounts + rate-limits)
+│   └── log.js            # logger
+├── auto-accept.js        # script: accepteert alle confirmations
+├── auto-accept-trades.js # script: accepteert inkomende trade offers
+├── _template.js          # sjabloon voor een nieuw script
 ├── .env.example
 └── package.json
 ```
@@ -56,11 +58,25 @@ In `STEAM_DATA_DIR` wordt per account gezocht op basis van de SteamID64:
 
 ## Bestaande scripts
 
-| Script          | Actie                                                        | Start           |
-| --------------- | ----------------------------------------------------------- | --------------- |
-| `auto-accept`   | Accepteert continu alle openstaande confirmations.          | `node auto-accept` |
+| Script                | Actie                                                        | Start                     |
+| --------------------- | ----------------------------------------------------------- | ------------------------- |
+| `auto-accept`         | Accepteert continu alle openstaande confirmations.          | `node auto-accept`        |
+| `auto-accept-trades`  | Accepteert continu inkomende trade offers.                  | `node auto-accept-trades` |
 
 De scripts blijven draaien tot je ze stopt met `Ctrl+C`.
+
+### `auto-accept-trades` — veiligheid
+
+Standaard worden **alleen offers geaccepteerd waarbij jij niets weggeeft**
+(gratis / giften). Zo accepteer je niet per ongeluk een offer die jouw items
+opvraagt. Wil je toch álle inkomende offers accepteren, zet dan in `.env`:
+
+```ini
+TRADE_ACCEPT_ALL=true
+```
+
+> Let op: met `TRADE_ACCEPT_ALL=true` kun je ook spullen weggeven. Een
+> eventueel benodigde mobiele bevestiging wordt automatisch afgehandeld.
 
 ## Nieuw script toevoegen
 
