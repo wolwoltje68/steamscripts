@@ -4,7 +4,10 @@
   "description": "Simple Steam automation scripts",
   "main": "auto-accept.js",
   "scripts": {
-    "auto-accept": "node auto-accept.js"
+    "auto-accept": "node auto-accept.js",
+    "auto-accept-trades": "node auto-accept-trades.js",
+    "update-profile": "node update-profile.js",
+    "set-privacy": "node set-privacy.js"
   },
   "license": "MIT",
   "dependencies": {
